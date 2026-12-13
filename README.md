@@ -31,6 +31,27 @@ JNDI references preserve the selected tier as the `pricingTier` property.
 Its accepted values are `STANDARD` and `PREMIUM`; references without the property
 retain the Premium default.
 
+# Build locally
+
+With a JDK and Maven 3 installed, build the JAR and run a focused set of tests
+without Azure credentials:
+
+```sh
+git clone https://github.com/Azure/azure-servicebus-jms.git
+cd azure-servicebus-jms
+mvn clean verify \
+  -Dtest=ServiceBusJmsDestinationEqualsHashCodeUnitTest,ServiceBusJmsPricingTierTest,ServiceBusJMSConnectionFactoryUriBuilderTest,SasTokenConnectionStringTest
+```
+
+The JAR is written to `target/`.
+
+The default `mvn clean verify` also runs tests that connect to a Service Bus
+namespace. `SERVICE_BUS_CONNECTION_STRING` covers the connection-string tests.
+The Microsoft Entra ID tests also use `HOST_NAMESPACE`, `AZURE_TENANT_ID`,
+`AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, or `CLIENT_ID_MSI`, depending on the
+credential being tested.
+
+
 # Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
